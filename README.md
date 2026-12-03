@@ -60,15 +60,11 @@ ways may leave gaps; tell us about them (see Requesting a game).
 - A game made with **RPG Maker MV or MZ**. You can tell by its folder:
   it has a `js` folder, or a `www` folder with `js` inside.
   Games made with RPG Maker XP, VX or VX Ace are not supported.
-- The two **NVDA Controller Client** files,
-  `nvdaControllerClient32.dll` and `nvdaControllerClient64.dll`. They
-  carry the speech from the game to NVDA. They are made by NV Access and
-  are not included in this download:
-  1. Open <https://www.nvaccess.org/files/nvda/releases/> and choose
-     the folder for your NVDA version.
-  2. Download `nvda_VERSION_controllerClient.zip` from it.
-  3. From the zip, take `x86/nvdaControllerClient32.dll` and
-     `x64/nvdaControllerClient64.dll`.
+- The **NVDA Controller Client** files. They carry the speech from the
+  game to NVDA, and **without them the games do not speak**. They are
+  made by NV Access and are not included in this download. Get
+  `nvda_VERSION_controllerClient.zip` (VERSION is a number) from
+  <https://download.nvaccess.org/releases/stable/>.
 
 ## Download and install
 
@@ -78,8 +74,12 @@ ways may leave gaps; tell us about them (see Requesting a game).
    everything in the `QuestersWhitestick` folder together: the program
    finds the plugins in the `js` folder next to it.
 3. **Add the NVDA files:** make a folder named `nvda-dll` inside the
-   `QuestersWhitestick` folder and put the two DLL files in it. The
-   program copies them into every game it updates.
+   `QuestersWhitestick` folder and unzip the Controller Client zip into
+   it, as it is. The program finds the right files and copies them into
+   every game it updates. If they are missing, a "Games will not speak"
+   window opens at the first start, and after every scan or update that
+   leaves a game silent. Its buttons open the download page (Alt+D) and
+   the folder (Alt+F); Escape closes it.
 4. **Start** `QuestersWhitestick.exe`. Windows may warn that the program
    is from an unknown publisher, because it is not signed. If you trust
    the download, choose More info, then Run anyway.
@@ -173,7 +173,8 @@ documents. Sharing it shares your markers.
 
 1. Download the new `QuestersWhitestick.zip`.
 2. Close the program, and replace the `QuestersWhitestick` folder with
-   the new one. Move your `nvda-dll` folder across.
+   the new one. Move your `nvda-dll` folder across; without it, newly
+   updated games will not speak.
 3. Start the program and press Update all out of date (Alt+O).
 
 Your saved folders and games, and your stored markers and settings, are
@@ -186,10 +187,11 @@ update it again.
 ## When something does not work
 
 - **Nothing is spoken.** Check that NVDA was running before the game
-  started, and that the game was updated after the `nvda-dll` folder
-  was in place (a game's details, Alt+D, say "NVDA DLLs missing" when
-  they are not there). When the plugins cannot reach NVDA, the game shows a message
-  and plays a warning sound.
+  started. If the games list says "will not speak: NVDA files missing",
+  add the NVDA files (see Download and install), scan again and update
+  the game; its details, Alt+D, repeat where to get them.
+  When the plugins cannot reach NVDA, the game shows a message and plays
+  a warning sound.
 - **The leader key does nothing in one game.** The game may use the
   backtick key itself. See `INSTALL.md` for changing keys.
 - **Speech is doubled.** Another speech output is running beside NVDA,
